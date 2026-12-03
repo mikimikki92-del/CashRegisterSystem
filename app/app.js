@@ -1,6 +1,5 @@
 const DB_NAME = "event-register";
 const DB_VERSION = 1;
-const PRODUCT_HEADERS = ["product_id", "name", "price", "active", "updated_at"];
 const SALES_HEADERS = [
   "purchase_id",
   "purchased_at",
@@ -147,23 +146,15 @@ function itemImageUrl(imagePath) {
   return new URL(`../${imagePath}`, location.href).href;
 }
 
-function productCsv(products) {
-  const rows = [...products.values()].sort((a, b) => a.name.localeCompare(b.name, "ja")).map((product) => [
-    product.id,
-    product.name,
-    product.price,
-    product.active ? "true" : "false",
-    product.updatedAt,
-  ]);
-  return toCsv(PRODUCT_HEADERS, rows);
-}
-
 function salesCsv(sales) {
   const rows = [];
-  for (const sale of [...sales.values()].sort((a, b) => a.createdAt.localeCompare(b.createdAt))) {
+  const sortedSales = [...sales.values()].sort((a, b) => (
+    a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id)
+  ));
+  for (const [index, sale] of sortedSales.entries()) {
     for (const item of sale.items) {
       rows.push([
-        sale.id,
+        String(index + 1).padStart(5, "0"),
         sale.createdAt,
         item.productId,
         item.name,
@@ -226,12 +217,18 @@ function render() {
 function renderProducts() {
   const activeProducts = state.products.filter((product) => product.active);
   $("#productGrid").innerHTML = activeProducts.length
-    ? activeProducts.map((product) => `
+    ? activeProducts.map((product) => {
+      const quantity = state.cart.get(product.id) || 0;
+      return `
         <button class="product-card" type="button" data-action="add-to-cart" data-id="${escapeHtml(product.id)}">
           ${product.imagePath ? `<img class="product-image" src="${escapeHtml(itemImageUrl(product.imagePath))}" alt="${escapeHtml(product.name)}">` : ""}
-          <strong>${escapeHtml(product.name)}</strong>
+          <div class="product-card-heading">
+            <strong>${escapeHtml(product.name)}</strong>
+            ${quantity > 0 ? `<span class="product-quantity">${quantity}点</span>` : ""}
+          </div>
           <span>${yen.format(product.price)}</span>
-        </button>`).join("")
+        </button>`;
+    }).join("")
     : '<div class="empty-state">商品がありません。<br>「商品」から商品を登録してください。</div>';
 }
 
@@ -320,6 +317,7 @@ function renderReport() {
 
 function showPage(name) {
   state.activePage = name;
+  if (name === "register") renderProducts();
   document.querySelectorAll(".tab").forEach((tab) => tab.classList.toggle("is-active", tab.dataset.page === name));
   document.querySelectorAll("main .page").forEach((page) => {
     page.hidden = page.id !== `page-${name}`;
@@ -383,6 +381,7 @@ document.addEventListener("click", async (event) => {
   try {
     if (action === "add-to-cart") {
       state.cart.set(id, (state.cart.get(id) || 0) + 1);
+      renderProducts();
       renderCartBar();
     } else if (action === "increase") {
       state.cart.set(id, (state.cart.get(id) || 0) + 1);
@@ -425,12 +424,6 @@ $("#confirmPurchase").addEventListener("click", async () => {
   } catch (error) {
     showToast(error.message || "購入情報を保存できませんでした。", true);
   }
-});
-
-$("#exportProducts").addEventListener("click", () => {
-  const products = new Map(state.products.map((product) => [product.id, product]));
-  downloadCsv("event-register-products.csv", productCsv(products));
-  showToast("商品CSVをダウンロードしました。");
 });
 
 $("#exportSales").addEventListener("click", () => {

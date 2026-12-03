@@ -234,9 +234,26 @@ h3 {
   background: #eeeeee;
 }
 
+.product-card-heading {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .product-card strong {
   overflow-wrap: anywhere;
   font-size: 1rem;
+}
+
+.product-card .product-quantity {
+  flex: 0 0 auto;
+  padding: 3px 6px;
+  color: var(--ink);
+  background: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .product-card span {
@@ -337,6 +354,14 @@ h3 {
   background: #f5f5f5;
   font-size: 1.1rem;
   font-weight: 700;
+}
+
+.quantity-controls button[data-action="remove-from-cart"] {
+  width: auto;
+  min-width: 56px;
+  padding: 0 8px;
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 .quantity-controls span {

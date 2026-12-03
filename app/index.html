@@ -17,23 +17,22 @@
     <div class="app-shell">
       <header class="app-header">
         <div>
-          <p class="eyebrow">EVENT CASH REGISTER</p>
-          <h1>即売会レジ</h1>
+          <p class="eyebrow">#Miki Inc.</p>
+          <h1>CASH REGISTER</h1>
         </div>
       </header>
 
       <details class="settings-panel">
         <summary>CSV出力</summary>
-        <p>現在の端末に保存されているデータをCSVファイルとしてダウンロードします。</p>
+        <p>現在の端末に保存されている購入ログをCSVファイルとしてダウンロードします。</p>
         <div class="settings-row">
-          <button id="exportProducts" class="button button-secondary" type="button">商品CSV</button>
           <button id="exportSales" class="button button-secondary" type="button">購入ログCSV</button>
         </div>
       </details>
 
       <nav class="tabs" aria-label="メインメニュー">
         <button class="tab is-active" data-page="register" type="button">レジ</button>
-        <button class="tab" data-page="products" type="button">商品</button>
+        <button class="tab" data-page="products" type="button">アイテム</button>
         <button class="tab" data-page="logs" type="button">購入ログ</button>
         <button class="tab" data-page="reports" type="button">集計</button>
       </nav>
@@ -42,8 +41,8 @@
         <section id="page-register" class="page">
           <div class="page-heading">
             <div>
-              <p class="eyebrow">商品を選択</p>
-              <h2>販売する商品</h2>
+              <p class="eyebrow">ITEMS</p>
+              <h2>アイテムを選択</h2>
             </div>
           </div>
           <div id="productGrid" class="product-grid"></div>
@@ -58,7 +57,7 @@
 
         <section id="page-checkout" class="page" hidden>
           <div class="page-heading">
-            <button id="backToRegister" class="text-button" type="button">← 商品選択へ戻る</button>
+            <button id="backToRegister" class="text-button" type="button">← アイテム選択へ戻る</button>
             <p class="eyebrow">購入内容の確認</p>
             <h2>レジ</h2>
           </div>
@@ -75,8 +74,8 @@
         <section id="page-products" class="page" hidden>
           <div class="page-heading">
             <div>
-              <p class="eyebrow">商品マスター</p>
-              <h2>商品一覧</h2>
+              <p class="eyebrow">アイテムマスター</p>
+              <h2>アイテム一覧</h2>
             </div>
           </div>
           <div id="manageProducts" class="manage-list"></div>
@@ -99,7 +98,7 @@
             <span>合計売上</span>
             <strong id="reportTotal">¥0</strong>
           </div>
-          <h3>商品別</h3>
+          <h3>アイテム別</h3>
           <div id="productReport" class="report-list"></div>
         </section>
       </main>
