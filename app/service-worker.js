@@ -1,4 +1,4 @@
-const CACHE_NAME = "event-register-v7";
+const CACHE_NAME = "event-register-v9";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -6,6 +6,13 @@ const APP_FILES = [
   "./app.js",
   "./manifest.webmanifest",
   "./icon.svg",
+  "../items.csv",
+  "../img/item_001.png",
+  "../img/item_002.png",
+  "../img/item_003.png",
+  "../img/item_004.png",
+  "../img/item_005.png",
+  "../img/item_006.png",
 ];
 
 self.addEventListener("install", (event) => {

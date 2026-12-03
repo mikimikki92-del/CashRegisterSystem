@@ -1,17 +1,16 @@
 :root {
   color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #24231f;
-  background: #f5f2eb;
+  color: #222222;
+  background: #f5f5f5;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --ink: #24231f;
-  --muted: #716e66;
-  --line: #ded9ce;
-  --paper: #fffefa;
-  --accent: #c04a31;
-  --accent-dark: #9c3824;
-  --green: #376d4b;
+  --ink: #222222;
+  --muted: #666666;
+  --line: #dddddd;
+  --paper: #ffffff;
+  --accent: #5BBEC0;
+  --accent-dark: #222222;
 }
 
 * {
@@ -97,7 +96,7 @@ h3 {
 .button {
   min-height: 46px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 0;
   padding: 0 16px;
   font-weight: 700;
 }
@@ -118,12 +117,12 @@ h3 {
 
 .button-secondary {
   color: var(--ink);
-  background: #e8e3d8;
+  background: #e5e5e5;
 }
 
 .button-danger {
-  color: #9c2f25;
-  background: #f7e5df;
+  color: #222222;
+  background: #dddddd;
 }
 
 .button-wide {
@@ -133,28 +132,10 @@ h3 {
   font-size: 1.15rem;
 }
 
-.sync-panel {
-  display: flex;
-  justify-content: space-between;
-  min-height: 34px;
-  margin-bottom: 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 10px;
-  color: var(--muted);
-  background: rgb(255 254 250 / 75%);
-  font-size: 0.78rem;
-}
-
-.pending-status {
-  color: var(--accent-dark);
-  font-weight: 700;
-}
-
 .settings-panel {
   margin-bottom: 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 10px 12px;
   background: var(--paper);
 }
@@ -193,13 +174,13 @@ h3 {
   margin: 0 -16px 20px;
   border-bottom: 1px solid var(--line);
   padding: 8px 16px;
-  background: #f5f2eb;
+  background: #f5f5f5;
 }
 
 .tab {
   min-height: 44px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 0;
   color: var(--muted);
   background: transparent;
   font-weight: 700;
@@ -228,21 +209,29 @@ h3 {
 
 .product-card {
   display: flex;
-  min-height: 112px;
+  min-height: 190px;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 0;
   padding: 14px;
   color: var(--ink);
   background: var(--paper);
   text-align: left;
 }
 
+.product-image {
+  width: 100%;
+  height: 120px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  object-fit: contain;
+}
+
 .product-card:active {
   border-color: var(--accent);
-  background: #fff3ec;
+  background: #eeeeee;
 }
 
 .product-card strong {
@@ -258,8 +247,8 @@ h3 {
 
 .empty-state {
   grid-column: 1 / -1;
-  border: 1px dashed #c9c2b5;
-  border-radius: 14px;
+  border: 1px dashed #bbbbbb;
+  border-radius: 0;
   padding: 22px 16px;
   color: var(--muted);
   text-align: center;
@@ -274,7 +263,7 @@ h3 {
   left: max(0px, calc((100vw - 760px) / 2));
   border-top: 1px solid var(--line);
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-  background: rgb(255 254 250 / 96%);
+  background: rgb(255 255 255 / 96%);
   backdrop-filter: blur(12px);
 }
 
@@ -316,7 +305,7 @@ h3 {
 .sale-card,
 .report-row {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 0;
   padding: 13px;
   background: var(--paper);
 }
@@ -343,9 +332,9 @@ h3 {
   width: 38px;
   height: 38px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 0;
   color: var(--ink);
-  background: #f5f2eb;
+  background: #f5f5f5;
   font-size: 1.1rem;
   font-weight: 700;
 }
@@ -366,8 +355,8 @@ h3 {
 input,
 textarea {
   width: 100%;
-  border: 1px solid #cfc8ba;
-  border-radius: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 0;
   padding: 11px 12px;
   color: var(--ink);
   background: #fff;
@@ -380,9 +369,9 @@ textarea {
 .checkout-total,
 .report-total {
   margin-top: 16px;
-  border-radius: 14px;
+  border-radius: 0;
   padding: 16px;
-  background: #ebe6da;
+  background: #eeeeee;
 }
 
 .checkout-total strong,
@@ -435,14 +424,14 @@ textarea {
 .sale-items {
   margin: 10px 0 0;
   padding-left: 20px;
-  color: #4a4842;
+  color: #444444;
   font-size: 0.88rem;
   line-height: 1.55;
 }
 
 .sale-memo {
   margin: 9px 0 0;
-  border-left: 3px solid #d5ad76;
+  border-left: 3px solid var(--accent);
   padding-left: 9px;
   color: var(--muted);
   font-size: 0.85rem;
@@ -464,7 +453,7 @@ textarea {
 dialog {
   width: min(calc(100% - 28px), 480px);
   border: 0;
-  border-radius: 18px;
+  border-radius: 0;
   padding: 20px;
   color: var(--ink);
   background: var(--paper);
@@ -472,7 +461,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgb(28 25 20 / 48%);
+  background: rgb(0 0 0 / 48%);
 }
 
 dialog h2 {
@@ -495,15 +484,15 @@ dialog h2 {
   left: 16px;
   max-width: 728px;
   margin: 0 auto;
-  border-radius: 12px;
+  border-radius: 0;
   padding: 13px 15px;
   color: #fff;
-  background: #33312c;
+  background: #333333;
   box-shadow: 0 4px 20px rgb(0 0 0 / 18%);
 }
 
 .toast.is-error {
-  background: #8d3026;
+  background: #222222;
 }
 
 [hidden] {

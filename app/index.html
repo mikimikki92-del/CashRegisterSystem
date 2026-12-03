@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f5f2eb" />
+    <meta name="theme-color" content="#5BBEC0" />
     <meta name="description" content="即売会向けオフライン対応レジスター" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -20,22 +20,15 @@
           <p class="eyebrow">EVENT CASH REGISTER</p>
           <h1>即売会レジ</h1>
         </div>
-        <button id="syncButton" class="button button-secondary" type="button">Driveに接続</button>
       </header>
 
-      <section class="sync-panel" aria-live="polite">
-        <span id="syncStatus">この端末に保存します</span>
-        <span id="pendingStatus" class="pending-status"></span>
-      </section>
-
       <details class="settings-panel">
-        <summary>Google Drive設定</summary>
-        <label for="clientId">OAuth クライアントID</label>
+        <summary>CSV出力</summary>
+        <p>現在の端末に保存されているデータをCSVファイルとしてダウンロードします。</p>
         <div class="settings-row">
-          <input id="clientId" type="text" autocomplete="off" placeholder="xxxxx.apps.googleusercontent.com" />
-          <button id="saveClientId" class="button button-secondary" type="button">保存</button>
+          <button id="exportProducts" class="button button-secondary" type="button">商品CSV</button>
+          <button id="exportSales" class="button button-secondary" type="button">購入ログCSV</button>
         </div>
-        <p>Driveへの接続には、Google Cloudで設定したウェブアプリ用OAuthクライアントIDが必要です。</p>
       </details>
 
       <nav class="tabs" aria-label="メインメニュー">
@@ -80,12 +73,11 @@
         </section>
 
         <section id="page-products" class="page" hidden>
-          <div class="page-heading heading-with-action">
+          <div class="page-heading">
             <div>
               <p class="eyebrow">商品マスター</p>
-              <h2>商品管理</h2>
+              <h2>商品一覧</h2>
             </div>
-            <button id="addProduct" class="button button-primary" type="button">商品を追加</button>
           </div>
           <div id="manageProducts" class="manage-list"></div>
         </section>
@@ -113,25 +105,7 @@
       </main>
     </div>
 
-    <dialog id="productDialog">
-      <form id="productForm" method="dialog">
-        <h2 id="productDialogTitle">商品を追加</h2>
-        <input id="productId" type="hidden" />
-        <label class="field-label" for="productName">商品名</label>
-        <input id="productName" type="text" maxlength="80" required />
-        <label class="field-label" for="productPrice">販売価格（円）</label>
-        <input id="productPrice" type="number" min="0" step="1" inputmode="numeric" required />
-        <div class="dialog-actions">
-          <button id="deactivateProduct" class="button button-danger" type="button" hidden>販売停止</button>
-          <span class="spacer"></span>
-          <button class="button button-secondary" value="cancel" type="button" id="cancelProduct">キャンセル</button>
-          <button class="button button-primary" value="save" type="submit">保存</button>
-        </div>
-      </form>
-    </dialog>
-
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script type="module" src="./app.js"></script>
   </body>
 </html>
