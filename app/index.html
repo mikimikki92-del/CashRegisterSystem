@@ -68,6 +68,14 @@
             <span>合計金額</span>
             <strong id="checkoutTotal">¥0</strong>
           </div>
+          <div class="payment-calculator">
+            <label class="field-label" for="receivedAmount">お預かり金額</label>
+            <input id="receivedAmount" type="number" min="0" step="1" inputmode="numeric" placeholder="金額を入力" autocomplete="off" />
+            <div class="checkout-change" aria-live="polite">
+              <span id="changeLabel">おつり</span>
+              <strong id="changeAmount">—</strong>
+            </div>
+          </div>
           <button id="confirmPurchase" class="button button-primary button-wide" type="button">確定</button>
         </section>
 

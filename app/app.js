@@ -260,6 +260,27 @@ function renderCheckout() {
         </div>`).join("")
     : '<div class="empty-state">商品を選択してください。</div>';
   $("#checkoutTotal").textContent = yen.format(cartTotal());
+  updateChangeAmount();
+}
+
+function updateChangeAmount() {
+  const receivedAmount = $("#receivedAmount").value.trim();
+  const label = $("#changeLabel");
+  const amount = $("#changeAmount");
+  if (!receivedAmount) {
+    label.textContent = "おつり";
+    amount.textContent = "—";
+    return;
+  }
+  const received = Number(receivedAmount);
+  if (!Number.isSafeInteger(received) || received < 0) {
+    label.textContent = "入力金額を確認";
+    amount.textContent = "—";
+    return;
+  }
+  const difference = received - cartTotal();
+  label.textContent = difference < 0 ? "不足額" : "おつり";
+  amount.textContent = yen.format(Math.abs(difference));
 }
 
 function renderProductManager() {
@@ -412,11 +433,13 @@ document.addEventListener("click", async (event) => {
 $("#goCheckout").addEventListener("click", async (event) => {
   const button = event.currentTarget;
   button.disabled = true;
+  $("#receivedAmount").value = "";
   showPage("checkout");
   renderCheckout();
   button.disabled = false;
 });
 
+$("#receivedAmount").addEventListener("input", updateChangeAmount);
 $("#backToRegister").addEventListener("click", () => showPage("register"));
 $("#confirmPurchase").addEventListener("click", async () => {
   try {

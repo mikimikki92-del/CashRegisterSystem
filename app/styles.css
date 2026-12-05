@@ -399,6 +399,31 @@ textarea {
   background: #eeeeee;
 }
 
+.payment-calculator {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  padding: 14px;
+  background: var(--paper);
+}
+
+.payment-calculator .field-label {
+  margin-top: 0;
+}
+
+.checkout-change {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.checkout-change strong {
+  color: var(--ink);
+  font-size: 1.35rem;
+}
+
 .checkout-total strong,
 .report-total strong {
   font-size: 1.5rem;

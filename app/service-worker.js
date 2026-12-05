@@ -1,4 +1,4 @@
-const CACHE_NAME = "event-register-v13";
+const CACHE_NAME = "event-register-v14";
 const APP_FILES = [
   "./",
   "./index.html",
